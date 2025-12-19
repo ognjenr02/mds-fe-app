@@ -1,0 +1,12 @@
+.scrollable {
+  overflow-y: auto;
+  max-height: calc(100vh - 280px);
+}
+
+.tableValues {
+  flex: 1;
+}
+
+.table {
+    padding-left: 0px !important;
+}

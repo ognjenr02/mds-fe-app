@@ -1,1 +1,28 @@
-<p>pagination works!</p>
+<div class="custom-pagination-wrapper">
+  @if (!existingPagination()) {
+    <span class="pageInfoLabel">Loading pages ...</span>
+  }
+  @if (existingPagination() && numberOfPages() > 0) {
+    <span class="custom-pagination-size">
+      <select [(ngModel)]="itemsPerPage" class="custom-pagination-text" (change)="onItemsPerPageChange()">
+        @for (pageSize of pageSizes; track pageSize) {
+          <option [ngValue]="pageSize">Show {{ pageSize }}</option>
+        }
+      </select>
+    </span>
+    <div class="custom-pagination-group">
+      @for (page of pages(); track $index) {
+        <div
+          [ngClass]="{
+            'custom-pagination-button': page !== '>' && page !== '<' && page !== '...',
+            'custom-pagination-button-active-page': page - 1 === currentPage(),
+            disabled: (page === '>' && currentPage() === numberOfPages() - 1) || (page === '<' && currentPage() === 0),
+          }"
+          (click)="goToPage(page)"
+        >
+          <span class="custom-pagination-text">{{ page }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>
