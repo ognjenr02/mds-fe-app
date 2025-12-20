@@ -1,33 +1,40 @@
-.scrollable {
-  overflow-y: auto;
-  max-height: calc(100vh - 280px);
-}
-
-.tableValues {
-  flex: 1;
-}
-
-.table {
+#usersTable {
+  padding: 20px;
+  height: calc(100vh - 178px);
+  
+  .scrollable {
+    overflow-y: auto;
+    max-height: calc(100vh - 280px);
+  }
+  
+  .tableValues {
+    flex: 1;
+  }
+  
+  .table {
     padding-left: 0px !important;
-}
+    padding-right: 0px !important;
+  }
+  
+  .search-input {
+      min-width: 250px;
+      height: 48px;
+      padding: 0 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f6fafe;
+      color: #83868a;
+  
+      &::placeholder {
+          color: #83868a;
+      }
+  
+      &:focus {
+          outline: none;
+          border-color: var(--color-primary);
+      }
+  }
 
-.search-input {
-    min-width: 250px;
-    height: 48px;
-    padding: 0 16px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: 'Poppins', sans-serif;
-    background-color: #f6fafe;
-    color: #83868a;
-
-    &::placeholder {
-        color: #83868a;
-    }
-
-    &:focus {
-        outline: none;
-        border-color: var(--color-primary);
-    }
 }

@@ -1,10 +1,11 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
-import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, take, takeUntil } from 'rxjs';
 import { UsersService, User, Country, Role } from './users.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Pagination } from '../../shared/components/pagination/pagination';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { ConfirmDialogService } from '../../shared/components/confirm-dialog/confirm-dialog.service';
 
 @Component({
   selector: 'app-home',
@@ -15,6 +16,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 export class Home implements OnInit, OnDestroy {
   /** Injects */
   private usersService = inject(UsersService);
+  private confirmDialog = inject(ConfirmDialogService);
 
   /** Props */
   users = signal<User[]>([]);
@@ -122,4 +124,20 @@ export class Home implements OnInit, OnDestroy {
   }
 
   //#endregion Pagination
+
+  deleteUser(user: User): void {
+    this.confirmDialog.open({
+      title: 'Delete User',
+      message: `Are you sure you want to delete ${user.firstName} ${user.lastName}?`,
+    });
+
+    this.confirmDialog.response$.pipe(take(1)).subscribe((confirmed) => {
+      if (confirmed) {
+        this.usersService.deleteUser(user.id).subscribe({
+          next: () => this.fetchUsers(),
+          error: (err) => console.error('Error deleting user:', err),
+        });
+      }
+    });
+  }
 }

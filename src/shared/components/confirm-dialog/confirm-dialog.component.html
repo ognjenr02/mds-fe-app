@@ -1,0 +1,12 @@
+@if (visible) {
+    <div class="overlay" (click)="onCancel()">
+        <div class="dialog" (click)="$event.stopPropagation()">
+            <h3>{{ data.title }}</h3>
+            <p>{{ data.message }}</p>
+            <div class="actions">
+                <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+                <button class="btn-confirm" (click)="onConfirm()">Confirm</button>
+            </div>
+        </div>
+    </div>
+}

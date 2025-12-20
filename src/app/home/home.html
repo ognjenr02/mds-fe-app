@@ -1,5 +1,5 @@
-<div id="areasTable" style="padding: 20px">
-    <div class="flexSpaceBetween" style="padding: 20px; gap: 16px;">
+<div id="usersTable" style="padding: 20px">
+    <div class="flexSpaceBetween" style="padding-bottom: 20px; gap: 16px;">
         <input
             type="text"
             [ngModel]="searchTerm"
@@ -27,7 +27,7 @@
         ></ng-select>
     </div>
     <div class="table flex-1" style="height: 100%; display: flex; flex-direction: column">
-        <div class="flexRow flexCenterAlign tableHeader flex-1">
+        <div class="flexRow flexCenterAlign tableHeader">
             <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Name </span>
             <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Email </span>
             <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Contry </span>
@@ -52,9 +52,12 @@
                         <span class="flex-1 fontFamilyPoppins font12">{{ user.country.name }}</span>
                         <span class="flex-1 fontFamilyPoppins font12">{{ user.role.name }}</span> 
                         <div class="flexRow gap10">
-                        <!-- <span (click)="confirmAndDeleteUser(user.id)"> -->
-                            <img src="/content/icons/trashCan.svg" alt="Delete" />
-                        <!-- </span> -->
+                            <img 
+                                src="/content/icons/trashCan.svg" 
+                                alt="Delete" 
+                                (click)="deleteUser(user)"
+                                style="cursor: pointer;"
+                            />
                         </div>
                     </div>
                 }
