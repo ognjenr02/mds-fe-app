@@ -12,18 +12,51 @@ export interface User {
   role: { id: number; name: string };
 }
 
+export interface Country {
+  id: number;
+  name: string;
+}
+
+export interface Role {
+  id: number;
+  name: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
 export class UsersService {
   private http = inject(HttpClient);
   private readonly apiUrl = 'http://localhost:3008/users';
+  private readonly countriesUrl = 'http://localhost:3008/countries';
+  private readonly rolesUrl = 'http://localhost:3008/roles';
 
-  getUsers(page: number = 1, limit: number = 10): Observable<HttpResponse<User[]>> {
+  getUsers(page: number = 1, limit: number = 10, countryId?: number, roleId?: number, search?: string): Observable<HttpResponse<User[]>> {
+    const params: Record<string, string> = {
+      _page: page.toString(),
+      _limit: limit.toString(),
+    };
+    if (countryId) {
+      params['country.id'] = countryId.toString();
+    }
+    if (roleId) {
+      params['role.id'] = roleId.toString();
+    }
+    if (search) {
+      params['q'] = search;
+    }
     return this.http.get<User[]>(this.apiUrl, {
-      params: { _page: page.toString(), _limit: limit.toString() },
-      observe: 'response'
+      params,
+      observe: 'response',
     });
+  }
+
+  getCountries(): Observable<Country[]> {
+    return this.http.get<Country[]>(this.countriesUrl);
+  }
+
+  getRoles(): Observable<Role[]> {
+    return this.http.get<Role[]>(this.rolesUrl);
   }
 
   deleteUser(id: number): Observable<void> {

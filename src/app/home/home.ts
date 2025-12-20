@@ -1,22 +1,33 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { UsersService, User } from './users.service';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
+import { UsersService, User, Country, Role } from './users.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Pagination } from '../../shared/components/pagination/pagination';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, FormsModule, Pagination],
+  imports: [CommonModule, FormsModule, Pagination, NgSelectModule],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
-export class Home implements OnInit {
+export class Home implements OnInit, OnDestroy {
   /** Injects */
   private usersService = inject(UsersService);
 
   /** Props */
   users = signal<User[]>([]);
   totalUsers = signal<number>(0);
+  countries = signal<Country[]>([]);
+  roles = signal<Role[]>([]);
+  selectedCountry: Country | null = null;
+  selectedRole: Role | null = null;
+  searchTerm = '';
+
+  /** Search */
+  private searchSubject = new Subject<string>();
+  private destroy$ = new Subject<void>();
 
   /** Pagination */
   page = 0;
@@ -24,11 +35,35 @@ export class Home implements OnInit {
   existingPagination = true;
 
   ngOnInit(): void {
+    this.fetchCountries();
+    this.fetchRoles();
     this.fetchUsers();
+    this.setupSearch();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  private setupSearch(): void {
+    this.searchSubject
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.page = 0;
+        this.fetchUsers();
+      });
+  }
+
+  onSearchChange(term: string): void {
+    this.searchTerm = term;
+    this.searchSubject.next(term);
   }
 
   private fetchUsers(): void {
-    this.usersService.getUsers(this.page + 1, this.itemsPerPage).subscribe({
+    const countryId = this.selectedCountry?.id;
+    const roleId = this.selectedRole?.id;
+    this.usersService.getUsers(this.page + 1, this.itemsPerPage, countryId, roleId, this.searchTerm).subscribe({
       next: (response) => {
         this.users.set(response.body || []);
         const total = response.headers.get('X-Total-Count');
@@ -39,6 +74,38 @@ export class Home implements OnInit {
         console.error('Error fetching users:', err);
       },
     });
+  }
+
+  private fetchCountries(): void {
+    this.usersService.getCountries().subscribe({
+      next: (countries) => {
+        this.countries.set(countries);
+      },
+      error: (err) => {
+        console.error('Error fetching countries:', err);
+      },
+    });
+  }
+
+  private fetchRoles(): void {
+    this.usersService.getRoles().subscribe({
+      next: (roles) => {
+        this.roles.set(roles);
+      },
+      error: (err) => {
+        console.error('Error fetching roles:', err);
+      },
+    });
+  }
+
+  onCountryChange(): void {
+    this.page = 0;
+    this.fetchUsers();
+  }
+
+  onRoleChange(): void {
+    this.page = 0;
+    this.fetchUsers();
   }
 
   //#region Pagination

@@ -1,52 +1,73 @@
 <div id="areasTable" style="padding: 20px">
-
-
-    <div class="flexSpaceBetween" style="padding: 20px">    
-        <!-- Future search and filters -->
-        
+    <div class="flexSpaceBetween" style="padding: 20px; gap: 16px;">
+        <input
+            type="text"
+            [ngModel]="searchTerm"
+            (ngModelChange)="onSearchChange($event)"
+            placeholder="Search users..."
+            class="search-input"
+        />
+        <ng-select
+            [items]="countries()"
+            bindLabel="name"
+            [(ngModel)]="selectedCountry"
+            (change)="onCountryChange()"
+            placeholder="Filter by country"
+            [clearable]="true"
+            style="min-width: 250px"
+        ></ng-select>
+        <ng-select
+            [items]="roles()"
+            bindLabel="name"
+            [(ngModel)]="selectedRole"
+            (change)="onRoleChange()"
+            placeholder="Filter by role"
+            [clearable]="true"
+            style="min-width: 250px"
+        ></ng-select>
     </div>
     <div class="table flex-1" style="height: 100%; display: flex; flex-direction: column">
         <div class="flexRow flexCenterAlign tableHeader flex-1">
-        <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Name </span>
-        <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Email </span>
-        <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Contry </span>
-        <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Role </span>
-        <div style="width: 50px"></div>
-    </div>
-    @if (users().length === 0) {
-        <div
-          class="flexColumn flexCenterJustify scrollable"
-          style="height: calc(100vh - 280px)"
-            [ngClass]="{ tableValuesWithoutItems: totalUsers() === 0 }"
-        >
-            <!-- Future empty table UI -->
+            <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Name </span>
+            <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Email </span>
+            <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Contry </span>
+            <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Role </span>
+            <div style="width: 50px"></div>
         </div>
-    }
-    @if (users().length > 0) {
-        <div class="flexColumn tableValues scrollable">
-            @for (user of users(); track $index) {
-                <div class="flexStart flexRow spaceBetween tableValuesItems" style="align-items: center">
-                    <span class="flex-1 fontFamilyPoppins font12">{{ user.firstName }} {{ user.lastName }}</span>
-                    <span class="flex-1 fontFamilyPoppins font12">{{ user.email }}</span>
-                    <span class="flex-1 fontFamilyPoppins font12">{{ user.country.name }}</span>
-                    <span class="flex-1 fontFamilyPoppins font12">{{ user.role.name }}</span> 
-                    <div class="flexRow gap10">
-                    <!-- <span (click)="confirmAndDeleteUser(user.id)"> -->
-                        <img src="/content/icons/trashCan.svg" alt="Delete" />
-                    <!-- </span> -->
+        @if (users().length === 0) {
+            <div
+                class="flexColumn flexCenterJustify scrollable"
+                style="height: calc(100vh - 280px)"
+                [ngClass]="{ tableValuesWithoutItems: totalUsers() === 0 }"
+            >
+                <!-- Future empty table UI -->
+            </div>
+        }
+        @if (users().length > 0) {
+            <div class="flexColumn tableValues scrollable">
+                @for (user of users(); track $index) {
+                    <div class="flexStart flexRow spaceBetween tableValuesItems" style="align-items: center">
+                        <span class="flex-1 fontFamilyPoppins font12">{{ user.firstName }} {{ user.lastName }}</span>
+                        <span class="flex-1 fontFamilyPoppins font12">{{ user.email }}</span>
+                        <span class="flex-1 fontFamilyPoppins font12">{{ user.country.name }}</span>
+                        <span class="flex-1 fontFamilyPoppins font12">{{ user.role.name }}</span> 
+                        <div class="flexRow gap10">
+                        <!-- <span (click)="confirmAndDeleteUser(user.id)"> -->
+                            <img src="/content/icons/trashCan.svg" alt="Delete" />
+                        <!-- </span> -->
+                        </div>
                     </div>
-                </div>
-            }
-      </div>
-    }
+                }
+            </div>
+        }
+    </div>
     <app-pagination
-      (pageChanged)="onPageChanged($event)"
-      (itemsPerPageChanged)="onItemsPerPageChanged($event)"
-      [itemsPerPage]="itemsPerPage"
-      [totalItems]="totalUsers()"
-      [currentPage]="page"
-      [existingPagination]="existingPagination"
+        (pageChanged)="onPageChanged($event)"
+        (itemsPerPageChanged)="onItemsPerPageChanged($event)"
+        [itemsPerPage]="itemsPerPage"
+        [totalItems]="totalUsers()"
+        [currentPage]="page"
+        [existingPagination]="existingPagination"
     >
     </app-pagination>
-  </div>
 </div>
