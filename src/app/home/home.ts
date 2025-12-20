@@ -27,6 +27,10 @@ export class Home implements OnInit, OnDestroy {
   selectedRole: Role | null = null;
   searchTerm = '';
 
+  /** Sorting */
+  sortField: string = '';
+  sortOrder: 'asc' | 'desc' | '' = '';
+
   /** Search */
   private searchSubject = new Subject<string>();
   private destroy$ = new Subject<void>();
@@ -65,12 +69,11 @@ export class Home implements OnInit, OnDestroy {
   private fetchUsers(): void {
     const countryId = this.selectedCountry?.id;
     const roleId = this.selectedRole?.id;
-    this.usersService.getUsers(this.page + 1, this.itemsPerPage, countryId, roleId, this.searchTerm).subscribe({
+    this.usersService.getUsers(this.page + 1, this.itemsPerPage, countryId, roleId, this.searchTerm, this.sortField, this.sortOrder).subscribe({
       next: (response) => {
         this.users.set(response.body || []);
         const total = response.headers.get('X-Total-Count');
         this.totalUsers.set(total ? parseInt(total, 10) : 0);
-        console.log('Users fetched:', response.body);
       },
       error: (err) => {
         console.error('Error fetching users:', err);
@@ -124,6 +127,36 @@ export class Home implements OnInit, OnDestroy {
   }
 
   //#endregion Pagination
+
+  //#region Sorting
+
+  onSort(field: string): void {
+    if (this.sortField === field) {
+      // Cycle through: asc -> desc -> '' (no sort)
+      if (this.sortOrder === 'asc') {
+        this.sortOrder = 'desc';
+      } else if (this.sortOrder === 'desc') {
+        this.sortOrder = '';
+        this.sortField = '';
+      } else {
+        this.sortOrder = 'asc';
+      }
+    } else {
+      this.sortField = field;
+      this.sortOrder = 'asc';
+    }
+    this.page = 0;
+    this.fetchUsers();
+  }
+
+  getSortIcon(field: string): string {
+    if (this.sortField !== field) return '';
+    if (this.sortOrder === 'asc') return '▲';
+    if (this.sortOrder === 'desc') return '▼';
+    return '';
+  }
+
+  //#endregion Sorting
 
   deleteUser(user: User): void {
     this.confirmDialog.open({

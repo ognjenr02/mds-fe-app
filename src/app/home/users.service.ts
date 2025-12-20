@@ -31,7 +31,15 @@ export class UsersService {
   private readonly countriesUrl = 'http://localhost:3008/countries';
   private readonly rolesUrl = 'http://localhost:3008/roles';
 
-  getUsers(page: number = 1, limit: number = 10, countryId?: number, roleId?: number, search?: string): Observable<HttpResponse<User[]>> {
+  getUsers(
+    page: number = 1,
+    limit: number = 10,
+    countryId?: number,
+    roleId?: number,
+    search?: string,
+    sortField?: string,
+    sortOrder?: 'asc' | 'desc' | ''
+  ): Observable<HttpResponse<User[]>> {
     const params: Record<string, string> = {
       _page: page.toString(),
       _limit: limit.toString(),
@@ -44,6 +52,10 @@ export class UsersService {
     }
     if (search) {
       params['q'] = search;
+    }
+    if (sortField && sortOrder) {
+      params['_sort'] = sortField;
+      params['_order'] = sortOrder;
     }
     return this.http.get<User[]>(this.apiUrl, {
       params,

@@ -28,10 +28,34 @@
     </div>
     <div class="table flex-1" style="height: 100%; display: flex; flex-direction: column">
         <div class="flexRow flexCenterAlign tableHeader">
-            <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Name </span>
-            <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Email </span>
-            <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Contry </span>
-            <span class="headerLabel flex-1 fontFamilyPoppins fontWeight500" style="text-align: left"> Role </span>
+            <span 
+                class="headerLabel flex-1 fontFamilyPoppins fontWeight500 sortable" 
+                style="text-align: left" 
+                (click)="onSort('firstName')"
+            > 
+                Name {{ getSortIcon('firstName') }}
+            </span>
+            <span 
+                class="headerLabel flex-1 fontFamilyPoppins fontWeight500 sortable" 
+                style="text-align: left" 
+                (click)="onSort('email')"
+            > 
+                Email {{ getSortIcon('email') }}
+            </span>
+            <span 
+                class="headerLabel flex-1 fontFamilyPoppins fontWeight500 sortable" 
+                style="text-align: left" 
+                (click)="onSort('country.name')"
+            > 
+                Country {{ getSortIcon('country.name') }}
+            </span>
+            <span 
+                class="headerLabel flex-1 fontFamilyPoppins fontWeight500 sortable" 
+                style="text-align: left" 
+                (click)="onSort('role.name')"
+            > 
+                Role {{ getSortIcon('role.name') }}
+            </span>
             <div style="width: 50px"></div>
         </div>
         @if (users().length === 0) {
