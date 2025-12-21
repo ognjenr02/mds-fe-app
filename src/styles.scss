@@ -1,272 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
-// @import 'bootstrap-variables';
-// @import 'bootstrap/scss/functions';
-// @import 'bootstrap/scss/variables';
 @import '@ng-select/ng-select/themes/default.theme.css';
-
-/* ==============================================================
-Bootstrap tweaks
-===============================================================*/
-
-body,
-h1,
-h2,
-h3,
-h4 {
-  font-weight: 300;
-}
-
-body {
-  overflow: hidden;
-}
-
-/* Increase contrast of links to get 100% on Lighthouse Accessibility Audit. Override this color if you want to change the link color, or use a Bootswatch theme */
-a {
-  color: #533f03;
-  font-weight: bold;
-}
-
-a:hover {
-  color: #533f03;
-}
-
-/* override hover color for dropdown-item forced by bootstrap to all a:not([href]):not([tabindex]) elements in _reboot.scss */
-// a:not([href]):not([tabindex]):hover.dropdown-item {
-//   color: $dropdown-link-hover-color;
-// }
-
-/* override .dropdown-item.active background-color on hover */
-// .dropdown-item.active:hover {
-//   background-color: mix($dropdown-link-hover-bg, $dropdown-link-active-bg, 50%);
-// }
-
-a:hover {
-  /* make sure browsers use the pointer cursor for anchors, even with no href */
-  cursor: pointer;
-}
-
-// .dropdown-item:hover {
-//   color: $dropdown-link-hover-color;
-// }
-
-/* ==========================================================================
-Browser Upgrade Prompt
-========================================================================== */
-.browserupgrade {
-  margin: 0.2em 0;
-  background: #ccc;
-  color: #000;
-  padding: 0.2em 0;
-}
-
-/* ==========================================================================
-Generic styles
-========================================================================== */
-
-/* Error highlight on input fields */
-.ng-valid[required],
-.ng-valid.required {
-  border-left: 5px solid green;
-}
-
-.ng-invalid:not(form) {
-  border-left: 5px solid red;
-}
-
-/* other generic styles */
-
-.jh-card {
-  padding: 1.5%;
-  margin-top: 20px;
-  border: none;
-}
-
-.error {
-  color: white;
-  background-color: red;
-}
-
-.pad {
-  padding: 10px;
-}
-
-.w-40 {
-  width: 40% !important;
-}
-
-.w-60 {
-  width: 60% !important;
-}
-
-.break {
-  white-space: normal;
-  word-break: break-all;
-}
-
-.form-control {
-  background-color: #fff;
-}
-
-.readonly {
-  background-color: #eee;
-  opacity: 1;
-}
-
-.footer {
-  border-top: 1px solid rgba(0, 0, 0, 0.125);
-}
-
-.hand,
-[jhisortby] {
-  cursor: pointer;
-}
-
-/* ==========================================================================
-Custom alerts for notification
-========================================================================== */
-.alerts {
-  .alert {
-    text-overflow: ellipsis;
-    pre {
-      background: none;
-      border: none;
-      font: inherit;
-      color: inherit;
-      padding: 0;
-      margin: 0;
-    }
-    .popover pre {
-      font-size: 10px;
-    }
-  }
-  .jhi-toast {
-    position: fixed;
-    width: 100%;
-    &.left {
-      left: 5px;
-    }
-    &.right {
-      right: 5px;
-    }
-    &.top {
-      top: 55px;
-    }
-    &.bottom {
-      bottom: 55px;
-    }
-  }
-}
-
-@media screen and (min-width: 480px) {
-  .alerts .jhi-toast {
-    width: 50%;
-  }
-}
-
-/* ==========================================================================
-entity list page css
-========================================================================== */
-
-.table-entities thead th .d-flex > * {
-  margin: auto 0;
-}
-
-/* ==========================================================================
-entity detail page css
-========================================================================== */
-.row-md.jh-entity-details {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 10px;
-  line-height: 1.5;
-}
-
-@media screen and (min-width: 768px) {
-  .row-md.jh-entity-details > {
-    dt {
-      float: left;
-      overflow: hidden;
-      clear: left;
-      text-align: right;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      padding: 0.5em 0;
-    }
-    dd {
-      border-bottom: 1px solid #eee;
-      padding: 0.5em 0;
-      margin-left: 0;
-    }
-  }
-}
-
-/* ==========================================================================
-ui bootstrap tweaks
-========================================================================== */
-.nav,
-.pagination,
-.carousel,
-.panel-title a {
-  cursor: pointer;
-}
-
-.thread-dump-modal-lock {
-  max-width: 450px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dropdown-menu {
-  padding-left: 0px;
-}
-
-/* ==========================================================================
-angular-cli removes postcss-rtl processed inline css, processed rules must be added here instead
-========================================================================== */
-/* page-ribbon.component.scss */
-.ribbon {
-  left: -3.5em;
-  -moz-transform: rotate(-45deg);
-  -ms-transform: rotate(-45deg);
-  -o-transform: rotate(-45deg);
-  -webkit-transform: rotate(-45deg);
-  transform: rotate(-45deg);
-}
-
-/* navbar.component.scss */
-.navbar {
-  ul.navbar-nav {
-    .nav-item {
-      margin-left: 0.5em;
-    }
-  }
-}
-/* jhipster-needle-scss-add-main JHipster will add new css style */
 
 /* GLOBAL VARIABLES */
 :root {
   --color-primary: #0055ae;
-  --color-primary-selected: #0055ae;
-  --color-secondary: #b7262c;
   --color-background: #fdfeff;
-  --color-white: #f1f3f4;
-  --color-gray-1: #b7bcc2;
-  --color-gray-2: #83868a;
   --color-gray-3: #ebf2f9;
   --color-black: #161718;
-  --color-shadow: 0px 5px 14px 0px rgba(0, 85, 174, 0.1);
-
-  /* TABLE GLOBAL VARIABLES */
-  --color-table-background-primary: #f7fbff;
-  --color-table-row-selected: #686363;
-
-  /* MODAL BUTTONS VARIABLES*/
-  --color-modal-button-primary: #363737;
-  --color-modal-button-secondary: #c1c1c1;
-  --color-modal-button-disabled: #dcdcdc;
 }
 
 /* RESET / BASE */
@@ -276,52 +18,12 @@ body {
   margin: 0;
   padding: 0;
   background: var(--color-background);
-  color: var(--color-text-primary);
   font-family: 'Poppins', sans-serif;
-}
-
-/* CONTAINERS */
-.container-fluid {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.dateInput {
-  height: 36px;
-  width: 200px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
-}
-
-.pointer {
-  cursor: pointer;
-}
-
-/* PADDINGS */
-.pr10 {
-  padding-right: 10px;
-}
-
-.pl10 {
-  padding-left: 10px;
-}
-
-/* TEXT UTILITIES */
-.size24 {
-  font-size: 24px;
 }
 
 /* FLEX UTILITIES */
 .flex-1 {
   flex: 1;
-}
-
-.flex-2 {
-  flex: 2;
-}
-
-.flex-3 {
-  flex: 3;
 }
 
 .flexColumn {
@@ -340,24 +42,9 @@ body {
   align-items: center;
 }
 
-.flexStartAlign {
-  display: flex;
-  align-items: flex-start;
-}
-
 .flexCenterJustify {
   display: flex;
   justify-content: center;
-}
-
-.flexStartJustify {
-  display: flex;
-  justify-content: flex-start;
-}
-
-.flexEndJustify {
-  display: flex;
-  justify-content: flex-end;
 }
 
 .flexSpaceBetween {
@@ -365,28 +52,8 @@ body {
   justify-content: space-between;
 }
 
-.gap0 {
-  gap: 0px;
-}
-
-.gap2 {
-  gap: 2px;
-}
-
 .gap10 {
   gap: 10px;
-}
-
-.gap12 {
-  gap: 12px;
-}
-
-.gap16 {
-  gap: 16px;
-}
-
-.gap20 {
-  gap: 20px;
 }
 
 /* FONT */
@@ -398,50 +65,8 @@ body {
   font-size: 12px;
 }
 
-/* COLOR UTILITIES */
-.bg-primary {
-  background-color: var(--color-primary);
-}
-
-.bg-secondary {
-  background-color: var(--color-secondary);
-}
-
-.text-primary {
-  color: var(--color-text-primary);
-}
-
-.text-secondary {
-  color: var(--color-text-secondary);
-}
-
-/* MARGINS */
-.mb20 {
-  margin-bottom: 20px;
-}
-
-/* SHADOW UTILITY */
-.shadow {
-  box-shadow: var(--color-shadow);
-}
-
-/* MODAL PROPERTIES */
-.form-modal .modal-content {
-  width: 800px;
-  min-width: 800px;
-  min-height: 300px;
-  height: fit-content;
-  border-radius: 10px;
-  background-color: #fdfeff !important;
-  border: none !important;
-}
-
-.form-modal .modal-backdrop.show {
-  backdrop-filter: blur(13px);
-}
-
-jhi-custom-input {
-  width: 100%;
+.fontWeight500 {
+  font-weight: 500;
 }
 
 .ng-select {
@@ -516,7 +141,6 @@ jhi-custom-input {
   .tableHeader {
     min-height: 60px;
     padding-left: 10px;
-    // padding-right: 10px;
     width: 100%;
     position: sticky;
     top: 0;
@@ -528,32 +152,6 @@ jhi-custom-input {
       color: #0d0e0e;
       font-size: 12px;
     }
-  }
-
-  .tableHeader span {
-    color: #8e9a9e;
-  }
-
-  .tableHeader span i {
-    color: #8e9a9e;
-  }
-
-  .table-scroll-container {
-    max-height: calc(100vh - 285px);
-    min-height: calc(100vh - 285px);
-    overflow-y: auto;
-    position: relative;
-  }
-
-  .noDataTableParent {
-    position: absolute;
-    top: 50%;
-    left: 43%;
-  }
-
-  .noDataTable {
-    color: #8e9a9e;
-    font-size: 25px;
   }
 
   .tableValuesWithoutItems {
@@ -580,185 +178,13 @@ jhi-custom-input {
       }
     }
   }
-
-  .pagination {
-    display: flex;
-    justify-content: center;
-    padding: 20px;
-    list-style: none;
-
-    a {
-      font-size: 14px;
-      color: #8e9a9e;
-      padding: 8px 16px;
-      text-decoration: none;
-      margin: 0 4px;
-    }
-
-    a:focus {
-      background-color: rgb(72, 203, 140, 12%);
-      color: #48cb8c;
-      border-radius: 40px;
-    }
-
-    a:hover {
-      background-color: rgb(72, 203, 140, 12%);
-      color: #48cb8c;
-      border-radius: 40px;
-      border: 1px solid #48cb8c;
-    }
-  }
 }
 
-#addAreaCompany {
-  .tableHeader span {
-    color: red;
-  }
-}
-
-.table {
-  > :not(caption) > * > * {
-    padding: 0px;
-    background: none;
-  }
-}
-
-/* PAGINATION */
-.tablePagination {
-  display: flex;
-  height: 60px;
-  padding: 16px 0px;
-}
-
-.pageInfo {
-  gap: 20px;
-}
-
-.pageButtons {
-  gap: 10px;
-  cursor: pointer;
-}
-
+/* PAGINATION INFO LABEL */
 .pageInfoLabel {
-  color: var(--light-blue-grey);
+  color: #83868a;
   font-size: 13px;
   font-style: normal;
   font-weight: 400;
   line-height: 18px;
-}
-
-.pageNumber {
-  color: var(--grey);
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 18px;
-  padding: 9px 11px;
-
-  &:hover {
-    background-color: var(--stickyBarBG);
-    color: #000;
-    border-radius: 6px;
-  }
-}
-
-.d-block {
-  display: flex !important;
-}
-
-.modal-dialog {
-  max-width: none;
-}
-
-.d-block {
-  display: flex !important;
-}
-
-.modal-dialog {
-  max-width: none;
-}
-
-.modal-dialog:has(#confirmDialog) {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.modal-content:has(#confirmDialog) {
-  width: 550px;
-  height: fit-content !important;
-  background-color: #f7fbff;
-  border-radius: 10px;
-  padding: 12px !important;
-  min-height: 21vh !important;
-}
-
-.modal-content:has(#addEditCompany),
-.modal-content:has(#addEditArea),
-.modal-content:has(#changeVendorOrderModal) {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 500px;
-  border-radius: 10px;
-  outline: 0;
-}
-
-.modal-content:has(#addAreaCompany) {
-  min-height: 0px;
-}
-
-.d-block {
-  backdrop-filter: blur(5px);
-}
-
-.modal-content:has(#pdfViewer) {
-  min-width: 1000px;
-  max-width: 1000px;
-  height: fit-content !important;
-  background-color: #f7fbff;
-  border-radius: 10px;
-  padding: 50px;
-}
-
-@media (max-width: 1440px) {
-  .modal-content:has(#pdfViewer) {
-    min-width: 870px;
-    max-width: 870px;
-  }
-}
-.custom-close-modal .modal-dialog {
-  max-width: 436px;
-  width: 100%;
-}
-
-.custom-close-modal .modal-content {
-  height: 182px;
-  min-width: unset;
-  min-height: unset;
-  padding: 24px;
-  text-align: center;
-  border-radius: 10px;
-  border: none;
-}
-
-.contact-us-modal .modal-content {
-  width: auto;
-  border-radius: 10px;
-  border: none;
-  height: 150px;
-  padding: 24px;
-}
-
-/* DRAG AND DROP */
-.cdk-drag-preview {
-  display: flex;
-  align-items: center;
-  background-color: #ebf2f9;
-  border: none;
-  color: inherit;
-  inset: auto;
-  list-style: none;
-  border-radius: 8px;
-  padding: 8px;
 }
