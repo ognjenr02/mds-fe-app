@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, effect, input, model, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 @Component({
   selector: 'app-pagination',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, NgSelectModule],
   templateUrl: './pagination.html',
   styleUrl: './pagination.scss',
 })

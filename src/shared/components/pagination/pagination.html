@@ -4,11 +4,16 @@
   }
   @if (existingPagination() && numberOfPages() > 0) {
     <span class="custom-pagination-size">
-      <select [(ngModel)]="itemsPerPage" class="custom-pagination-text" (change)="onItemsPerPageChange()">
-        @for (pageSize of pageSizes; track pageSize) {
-          <option [ngValue]="pageSize">Show {{ pageSize }}</option>
-        }
-      </select>
+      <ng-select
+        [items]="pageSizes"
+        [(ngModel)]="itemsPerPage"
+        [clearable]="false"
+        [searchable]="false"
+        (change)="onItemsPerPageChange()"
+      >
+        <ng-template ng-label-tmp let-item="item">Show {{ item }}</ng-template>
+        <ng-template ng-option-tmp let-item="item">Show {{ item }}</ng-template>
+      </ng-select>
     </span>
     <div class="custom-pagination-group">
       @for (page of pages(); track $index) {
